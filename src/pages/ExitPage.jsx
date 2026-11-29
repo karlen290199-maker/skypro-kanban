@@ -74,7 +74,7 @@ function ExitPage() {
   };
 
   return (
-    <PopExitContainer id="popExit">
+    <PopExitContainer id="popExit" style={{ position: 'fixed', top: 0, left: 0, zIndex: 10 }}>
       <div className="pop-exit__container">
         <div className="pop-exit__block">
           <div className="pop-exit__ttl">

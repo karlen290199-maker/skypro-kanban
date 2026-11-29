@@ -6,7 +6,7 @@ import NewTaskPage from './pages/NewTaskPage';
 import BrowseTaskPage from './pages/BrowseTaskPage';
 import EditTaskPage from './pages/EditTaskPage';
 import NotFoundPage from './pages/NotFoundPage';
-import ExitPage from './pages/ExitPage'; //
+import ExitPage from './pages/ExitPage';
 
 function AppRoutes({ isAuth, setIsAuth }) {
   return (
@@ -14,17 +14,15 @@ function AppRoutes({ isAuth, setIsAuth }) {
       <Route 
         path="/" 
         element={isAuth ? <MainPage /> : <Navigate to="/signin" />} 
-      />
+      >
+        <Route path="new-task" element={<NewTaskPage />} />
+        <Route path="browse-task/:id" element={<BrowseTaskPage />} />
+        <Route path="edit-task/:id" element={<EditTaskPage />} />
+        <Route path="exit" element={<ExitPage />} />
+      </Route>
 
       <Route path="/signin" element={<SignInPage setIsAuth={setIsAuth} />} />
       <Route path="/signup" element={<SignUpPage />} />
-
-      <Route path="/new-task" element={isAuth ? <NewTaskPage /> : <Navigate to="/signin" />} />
-      <Route path="/browse-task/:id" element={isAuth ? <BrowseTaskPage /> : <Navigate to="/signin" />} />
-      <Route path="/edit-task/:id" element={isAuth ? <EditTaskPage /> : <Navigate to="/signin" />} />
-      
-      <Route path="/exit" element={isAuth ? <ExitPage /> : <Navigate to="/signin" />} />
-
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );

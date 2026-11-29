@@ -13,7 +13,7 @@ function PopBrowse({ isEditMode = false }) {
   };
 
   return (
-    <div className="pop-browse" id="popBrowse" style={{ display: 'block', position: 'relative' }}>
+    <div className="pop-browse" id="popBrowse" style={{ display: 'block', position: 'fixed', top: 0, left: 0, zIndex: 10 }}>
       <div className="pop-browse__container">
         <div className="pop-browse__block">
           <div className="pop-browse__content">

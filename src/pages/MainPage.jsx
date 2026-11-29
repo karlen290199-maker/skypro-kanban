@@ -1,10 +1,12 @@
+import { Outlet } from 'react-router-dom';
 import Main from '../components/Main/Main';
 
 function MainPage() {
   return (
-    <div>
+    <>
       <Main />
-    </div>
+      <Outlet /> 
+    </>
   );
 }
 
