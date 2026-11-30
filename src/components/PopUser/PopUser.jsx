@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import { HeaderPopUserSet } from '../Header/Header.styled';
 import styled from 'styled-components';
 
@@ -12,21 +13,19 @@ const LogoutButton = styled.button`
   margin: 0 auto;
   display: block;
 
-  a {
-    color: #565EEF;
-  }
-
   &:hover {
     background-color: #33399b;
-    color: #FFFFFF;
-  }
-
-  &:hover a {
     color: #FFFFFF;
   }
 `;
 
 function PopUser({ isOpen }) {
+  const navigate = useNavigate();
+
+  const handleLogoutClick = () => {
+    navigate('/exit'); 
+  };
+
   return (
     <HeaderPopUserSet isOpen={isOpen}>
       <p className="pop-user-set__name">Ivan Ivanov</p>
@@ -35,8 +34,8 @@ function PopUser({ isOpen }) {
         <p>Темная тема</p>
         <input type="checkbox" className="checkbox" name="checkbox" />
       </div>
-      <LogoutButton type="button">
-        <a href="#popExit">Выйти</a>
+      <LogoutButton type="button" onClick={handleLogoutClick}>
+        Выйти
       </LogoutButton>
     </HeaderPopUserSet>
   );

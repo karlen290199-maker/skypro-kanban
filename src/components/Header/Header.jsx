@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import PopUser from '../PopUser/PopUser';
 import {
   HeaderBlock,
@@ -8,27 +9,31 @@ import {
   HeaderUser
 } from './Header.styled';
 
-function Header({ toggleMenu, isOpen }) {
+function Header({ toggleMenu, isOpen, setIsAuth }) {
   return (
     <HeaderBlock>
       <div className="container">
         <HeaderContainer>
           <HeaderLogo className="_show _light">
-            <a href="" target="_self"><img src="images/logo.png" alt="logo" /></a>
+            <Link to="/">
+              <img src="/images/logo.png" alt="logo" />
+            </Link>
           </HeaderLogo>
           <HeaderLogo className="_dark">
-            <a href="" target="_self"><img src="images/logo_dark.png" alt="logo" /></a>
+            <Link to="/">
+              <img src="/images/logo_dark.png" alt="logo" />
+            </Link>
           </HeaderLogo>
           <HeaderNav>
             <HeaderBtnMainNew id="btnMainNew">
-              <a href="#popNewCard">Создать новую задачу</a>
+              <Link to="/new-task">Создать новую задачу</Link>
             </HeaderBtnMainNew>
 
             <HeaderUser onClick={toggleMenu}>
               Ivan Ivanov
             </HeaderUser>
 
-            <PopUser isOpen={isOpen} />
+            <PopUser isOpen={isOpen} setIsAuth={setIsAuth} />
           </HeaderNav>
         </HeaderContainer>
       </div>

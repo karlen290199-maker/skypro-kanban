@@ -1,26 +1,25 @@
 import { useState } from 'react';
+import { BrowserRouter } from 'react-router-dom';
 import { GlobalStyle } from './GlobalStyle';
 import Header from './components/Header/Header';
-import Main from './components/Main/Main';
-import PopBrowse from './components/PopBrowse/PopBrowse';
-import PopNewCard from './components/PopNewCard/PopNewCard';
+import AppRoutes from './AppRoutes';
 
 function App() {
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
+  const [isAuth, setIsAuth] = useState(!!localStorage.getItem('user'));
 
   return (
-    <>
+    <BrowserRouter>
       <GlobalStyle />
       <div className="wrapper">
         <Header 
           toggleMenu={() => setIsUserMenuOpen(!isUserMenuOpen)} 
           isOpen={isUserMenuOpen} 
+          setIsAuth={setIsAuth}
         />
-        <Main />
-        <PopBrowse />
-        <PopNewCard />
+        <AppRoutes isAuth={isAuth} setIsAuth={setIsAuth} />
       </div>
-    </>
+    </BrowserRouter>
   );
 }
 

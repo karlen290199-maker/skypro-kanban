@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import {
   CardsItem,
   CardsCard,
@@ -9,7 +10,7 @@ import {
   CardDate
 } from './Card.styled';
 
-function Card({ topic, title, date }) {
+function Card({ id, topic, title, date }) {
   let color = "orange";
   if (topic === "Research") color = "green";
   if (topic === "Copywriting") color = "purple";
@@ -21,18 +22,20 @@ function Card({ topic, title, date }) {
           <CardTheme $color={color}>
             <p>{topic}</p>
           </CardTheme>
-          <a href="#popBrowse" target="_self">
+          
+          <Link to={`/browse-task/${id || 1}`}>
             <CardBtn>
               <div></div>
               <div></div>
               <div></div>
             </CardBtn>
-          </a>
+          </Link>
         </CardGroup>
+        
         <CardContent>
-          <a href="" target="_blank">
+          <Link to={`/browse-task/${id || 1}`} style={{ textDecoration: 'none' }}>
             <CardTitle>{title}</CardTitle>
-          </a>
+          </Link>
           <CardDate>
             <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 13 13" fill="none">
               <g clipPath="url(#clip0_1_415)">
