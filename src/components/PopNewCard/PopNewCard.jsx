@@ -1,11 +1,32 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Calendar from '../Calendar/Calendar';
+import { createTask } from '../../services/api';
 
 function PopNewCard() {
   const navigate = useNavigate();
+  const [title, setTitle] = useState('');
+  const [description, setDescription] = useState('');
+  const [error, setError] = useState(null);
 
-  const handleClose = () => {
-    navigate('/');
+  const handleClose = () => navigate('/');
+
+  const handleCreate = async (e) => {
+    e.preventDefault();
+    setError(null);
+    try {
+      await createTask({
+        title: title || 'Новая задача',
+        description: description.trim() || 'Подробное описание задачи',
+        topic: 'Web Design', 
+        status: 'Без статуса',
+        date: new Date().toISOString()
+      });
+      navigate('/');
+      window.location.reload(); 
+    } catch (err) {
+      setError(err.message);
+    }
   };
 
   return (
@@ -16,29 +37,36 @@ function PopNewCard() {
             <h3 className="pop-new-card__ttl">Создание задачи</h3>
             <button className="pop-new-card__close" onClick={handleClose} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '20px' }}>&#10006;</button>
             
+            {error && <p style={{ color: 'red', marginBottom: '10px' }}>{error}</p>}
+
             <div className="pop-new-card__wrap">
-              <form className="pop-new-card__form form-new" id="formNewCard" action="#">
+              <form className="pop-new-card__form form-new" id="formNewCard" onSubmit={handleCreate}>
                 <div className="form-new__block">
                   <label htmlFor="formTitle" className="subttl">Название задачи</label>
-                  <input className="form-new__input" type="text" name="name" id="formTitle" placeholder="Введите название задачи..." autoFocus />
+                  <input 
+                    className="form-new__input" 
+                    type="text" 
+                    id="formTitle" 
+                    placeholder="Введите название задачи..." 
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                    autoFocus 
+                  />
                 </div>
                 <div className="form-new__block">
                   <label htmlFor="textArea" className="subttl">Описание задачи</label>
-                  <textarea className="form-new__area" name="text" id="textArea" placeholder="Введите описание задачи..."></textarea>
+                  <textarea 
+                    className="form-new__area" 
+                    id="textArea" 
+                    placeholder="Введите описание задачи..."
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
+                  ></textarea>
                 </div>
+                <button type="submit" className="form-new__create _hover01" id="btnCreate">Создать задачу</button>
               </form>
               <Calendar />
             </div>
-            
-            <div className="pop-new-card__categories categories">
-              <p className="categories__p subttl">Категория</p>
-              <div className="categories__themes">
-                <div className="categories__theme _orange _active-category"><p className="_orange">Web Design</p></div>
-                <div className="categories__theme _green"><p className="_green">Research</p></div>
-                <div className="categories__theme _purple"><p className="_purple">Copywriting</p></div>
-              </div>
-            </div>
-            <button className="form-new__create _hover01" id="btnCreate" onClick={handleClose}>Создать задачу</button>
           </div>
         </div>
       </div>
