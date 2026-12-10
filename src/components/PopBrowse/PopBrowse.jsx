@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { fetchTaskById, deleteTask } from '../../services/api';
+import { deleteTask, createTask, fetchTaskById } from '../../services/api';
 import Calendar from '../Calendar/Calendar';
 
 function PopBrowse({ isEditMode = false }) {
@@ -43,14 +43,26 @@ function PopBrowse({ isEditMode = false }) {
     }
   };
 
-  const handleSave = (e) => {
+  const handleSave = async (e) => {
     if (e) e.preventDefault();
     setError(null);
     
-    console.log('СОХРАНЕНО ЛОКАЛЬНО:', { title, description, status });
-    
-    navigate('/');
-    window.location.reload(); 
+    try {
+      await deleteTask(id);
+      
+      await createTask({
+        title: title || 'Новая задача',
+        description: description.trim() || 'Подробное описание задачи',
+        status: status,
+        topic: 'Web Design',
+        date: new Date().toISOString()
+      });
+      
+      navigate('/');
+      window.location.reload(); 
+    } catch (error) {
+      setError(error.message);
+    }
   };
 
   const handleEdit = () => {

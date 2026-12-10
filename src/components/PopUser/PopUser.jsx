@@ -21,8 +21,9 @@ const LogoutButton = styled.button`
 
 function PopUser({ isOpen }) {
   const navigate = useNavigate();
-  const userName = localStorage.getItem('userName') || 'Ivan Ivanov';
-  const userEmail = localStorage.getItem('userEmail') || 'ivan.ivanov@gmail.com';
+  
+  const userName = localStorage.getItem('userName') || 'Пользователь';
+  const userEmail = localStorage.getItem('userEmail') || 'user@mail.com';
 
   const handleLogoutClick = () => {
     localStorage.removeItem('user');

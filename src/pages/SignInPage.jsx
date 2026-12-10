@@ -22,20 +22,20 @@ function SignInPage({ setIsAuth }) {
     setError(null);
 
     try {
-      const data = await loginUser('admin', 'admin'); 
+      const data = await loginUser(login, password);
       localStorage.setItem('token', data.token);
-      
+
       const users = JSON.parse(localStorage.getItem('users') || '[]');
-      const foundUser = users.find((u) => u.login === login && u.password === password);
+      const foundUser = users.find((u) => u.login === login);
       
       if (foundUser) {
         localStorage.setItem('user', foundUser.login);
         localStorage.setItem('userName', foundUser.name);
         localStorage.setItem('userEmail', foundUser.login + '@mail.com');
       } else {
-        localStorage.setItem('user', 'admin');
-        localStorage.setItem('userName', 'Админ');
-        localStorage.setItem('userEmail', 'admin@mail.com');
+        localStorage.setItem('user', login);
+        localStorage.setItem('userName', login); 
+        localStorage.setItem('userEmail', login + '@mail.com');
       }
 
       setIsAuth(true);

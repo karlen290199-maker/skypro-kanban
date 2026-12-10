@@ -1,64 +1,72 @@
-import axios from 'axios';
-
 const BASE_URL = 'https://wedev-api.sky.pro/api';
 
 export async function fetchTasks() {
   try {
     const token = localStorage.getItem('token');
-    const response = await axios.get(`${BASE_URL}/kanban`, {
+    const response = await fetch(`${BASE_URL}/kanban`, {
       headers: { Authorization: `Bearer ${token}` },
     });
-    return response.data.tasks;
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'Ошибка загрузки');
+    return data.tasks;
   } catch (error) {
-    throw new Error(error.response?.data?.error || 'Ошибка загрузки задач', { cause: error });
+    throw new Error(error.message || 'Ошибка загрузки задач', { cause: error });
   }
 }
 
 export async function createTask(taskData) {
   try {
     const token = localStorage.getItem('token');
-    const formData = new FormData();
-    Object.keys(taskData).forEach(key => formData.append(key, taskData[key]));
-
-    const response = await axios.post(`${BASE_URL}/kanban`, formData, {
+    const response = await fetch(`${BASE_URL}/kanban`, {
+      method: 'POST',
       headers: { 
         Authorization: `Bearer ${token}`,
-        'Content-Type': 'multipart/form-data' 
+        'Content-Type': 'text/plain'
       },
+      body: JSON.stringify(taskData)
     });
-    return response.data.tasks;
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'Ошибка создания');
+    return data.tasks;
   } catch (error) {
-    throw new Error(error.response?.data?.error || 'Ошибка создания задачи', { cause: error });
+    throw new Error(error.message || 'Ошибка создания задачи', { cause: error });
   }
 }
 
 export async function updateTask(id, taskData) {
   try {
     const token = localStorage.getItem('token');
-    const formData = new FormData();
-    Object.keys(taskData).forEach(key => formData.append(key, taskData[key]));
-
-    const response = await axios.put(`${BASE_URL}/kanban/${id}`, formData, {
+    const response = await fetch(`${BASE_URL}/kanban/${id}`, {
+      method: 'PUT',
       headers: { 
         Authorization: `Bearer ${token}`,
-        'Content-Type': 'multipart/form-data' 
+        'Content-Type': 'text/plain'
       },
+      body: JSON.stringify(taskData)
     });
-    return response.data.tasks;
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'Ошибка изменения');
+    return data.tasks;
   } catch (error) {
-    throw new Error(error.response?.data?.error || 'Ошибка изменения задачи', { cause: error });
+    throw new Error(error.message || 'Ошибка изменения задачи', { cause: error });
   }
 }
 
 export async function deleteTask(id) {
   try {
     const token = localStorage.getItem('token');
-    const response = await axios.delete(`${BASE_URL}/kanban/${id}`, {
-      headers: { Authorization: `Bearer ${token}` },
+    const response = await fetch(`${BASE_URL}/kanban/${id}`, {
+      method: 'DELETE',
+      headers: { 
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'text/plain'
+      },
     });
-    return response.data.tasks;
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'Ошибка удаления');
+    return data.tasks;
   } catch (error) {
-    throw new Error(error.response?.data?.error || 'Ошибка удаления задачи', { cause: error });
+    throw new Error(error.message || 'Ошибка удаления задачи', { cause: error });
   }
 }
 
@@ -69,10 +77,8 @@ export async function loginUser(login, password) {
       headers: { 'Content-Type': 'text/plain' },
       body: JSON.stringify({ login, password })
     });
-    
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || 'Неверный логин или пароль', { cause: data });
-    
     return data.user; 
   } catch (error) {
     throw new Error(error.message || 'Ошибка входа', { cause: error });
@@ -82,11 +88,13 @@ export async function loginUser(login, password) {
 export async function fetchTaskById(id) {
   try {
     const token = localStorage.getItem('token');
-    const response = await axios.get(`${BASE_URL}/kanban/${id}`, {
+    const response = await fetch(`${BASE_URL}/kanban/${id}`, {
       headers: { Authorization: `Bearer ${token}` },
     });
-    return response.data.task;
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'Ошибка загрузки задачи');
+    return data.task;
   } catch (error) {
-    throw new Error(error.response?.data?.error || 'Ошибка загрузки задачи', { cause: error });
+    throw new Error(error.message || 'Ошибка загрузки задачи', { cause: error });
   }
 }
