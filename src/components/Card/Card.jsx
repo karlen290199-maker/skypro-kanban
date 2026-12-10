@@ -11,19 +11,21 @@ import {
 } from './Card.styled';
 
 function Card({ id, topic, title, date }) {
+  const displayTopic = topic || 'Web Design';
+
   let color = "orange";
-  if (topic === "Research") color = "green";
-  if (topic === "Copywriting") color = "purple";
+  if (displayTopic === "Research") color = "green";
+  if (displayTopic === "Copywriting") color = "purple";
 
   return (
     <CardsItem>
       <CardsCard>
         <CardGroup>
           <CardTheme $color={color}>
-            <p>{topic}</p>
+            <p>{displayTopic}</p>
           </CardTheme>
           
-          <Link to={`/browse-task/${id || 1}`}>
+          <Link to={`/browse-task/${id}`}>
             <CardBtn>
               <div></div>
               <div></div>
@@ -33,7 +35,7 @@ function Card({ id, topic, title, date }) {
         </CardGroup>
         
         <CardContent>
-          <Link to={`/browse-task/${id || 1}`} style={{ textDecoration: 'none' }}>
+          <Link to={`/browse-task/${id}`} style={{ textDecoration: 'none' }}>
             <CardTitle>{title}</CardTitle>
           </Link>
           <CardDate>
