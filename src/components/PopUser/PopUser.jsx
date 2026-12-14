@@ -21,15 +21,22 @@ const LogoutButton = styled.button`
 
 function PopUser({ isOpen }) {
   const navigate = useNavigate();
+  
+  const userName = localStorage.getItem('userName') || 'Пользователь';
+  const userEmail = localStorage.getItem('userEmail') || 'user@mail.com';
 
   const handleLogoutClick = () => {
+    localStorage.removeItem('user');
+    localStorage.removeItem('token');
+    localStorage.removeItem('userName');
+    localStorage.removeItem('userEmail');
     navigate('/exit'); 
   };
 
   return (
-    <HeaderPopUserSet isOpen={isOpen}>
-      <p className="pop-user-set__name">Ivan Ivanov</p>
-      <p className="pop-user-set__mail">ivan.ivanov@gmail.com</p>
+    <HeaderPopUserSet $isOpen={isOpen}>
+      <p className="pop-user-set__name">{userName}</p>
+      <p className="pop-user-set__mail">{userEmail}</p>
       <div className="pop-user-set__theme">
         <p>Темная тема</p>
         <input type="checkbox" className="checkbox" name="checkbox" />

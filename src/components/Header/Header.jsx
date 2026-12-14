@@ -9,7 +9,7 @@ import {
   HeaderUser
 } from './Header.styled';
 
-function Header({ toggleMenu, isOpen, setIsAuth }) {
+function Header({ toggleMenu, isOpen }) {
   return (
     <HeaderBlock>
       <div className="container">
@@ -30,10 +30,10 @@ function Header({ toggleMenu, isOpen, setIsAuth }) {
             </HeaderBtnMainNew>
 
             <HeaderUser onClick={toggleMenu}>
-              Ivan Ivanov
+              {localStorage.getItem('userName') || 'Ivan Ivanov'}
             </HeaderUser>
 
-            <PopUser isOpen={isOpen} setIsAuth={setIsAuth} />
+            <PopUser isOpen={isOpen} />
           </HeaderNav>
         </HeaderContainer>
       </div>

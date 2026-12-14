@@ -1,24 +1,34 @@
 import { useState } from 'react';
-import { BrowserRouter } from 'react-router-dom';
+import { BrowserRouter, useLocation } from 'react-router-dom';
 import { GlobalStyle } from './GlobalStyle';
 import Header from './components/Header/Header';
 import AppRoutes from './AppRoutes';
 
-function App() {
+function AppContent() {
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const [isAuth, setIsAuth] = useState(!!localStorage.getItem('user'));
+  const location = useLocation();
+
+  const isAuthPage = location.pathname === '/signin' || location.pathname === '/signup';
 
   return (
-    <BrowserRouter>
-      <GlobalStyle />
-      <div className="wrapper">
+    <div className="wrapper">
+      {!isAuthPage && (
         <Header 
           toggleMenu={() => setIsUserMenuOpen(!isUserMenuOpen)} 
           isOpen={isUserMenuOpen} 
-          setIsAuth={setIsAuth}
         />
-        <AppRoutes isAuth={isAuth} setIsAuth={setIsAuth} />
-      </div>
+      )}
+      <AppRoutes isAuth={isAuth} setIsAuth={setIsAuth} />
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <GlobalStyle />
+      <AppContent />
     </BrowserRouter>
   );
 }
