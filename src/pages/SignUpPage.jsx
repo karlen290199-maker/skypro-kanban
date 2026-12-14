@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import styled from 'styled-components';
 
 const AuthContainer = styled.div` display: flex; justify-content: center; align-items: center; min-height: 100vh; background-color: #EAEEF6; `;
@@ -15,27 +16,18 @@ function SignUpPage() {
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
   const [error, setError] = useState(null);
+  const { register } = useAuth();
   const navigate = useNavigate();
 
-  const handleRegister = (e) => {
+  const handleRegister = async (e) => {
     e.preventDefault();
     setError(null);
-
-    const users = JSON.parse(localStorage.getItem('users') || '[]');
-
-    if (users.some((u) => u.login === login)) {
-      setError('Пользователь с таким логином уже существует');
-      return;
+    try {
+      await register(login, password, name);
+      navigate('/signin');
+    } catch (err) {
+      setError(err.message);
     }
-
-    const newUser = { login, password, name };
-    users.push(newUser);
-    localStorage.setItem('users', JSON.stringify(users));
-
-    localStorage.setItem('userName', name);
-    localStorage.setItem('userEmail', login + '@mail.com'); 
-
-    navigate('/signin');
   };
 
   return (
@@ -43,14 +35,12 @@ function SignUpPage() {
       <AuthForm>
         <AuthTitle>Регистрация</AuthTitle>
         {error && <ErrorText>{error}</ErrorText>}
-        
         <form onSubmit={handleRegister} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           <AuthInput type="text" placeholder="Имя" value={name} onChange={(e) => setName(e.target.value)} required />
-          <AuthInput type="text" placeholder="Логин (почта)" value={login} onChange={(e) => setLogin(e.target.value)} required />
+          <AuthInput type="text" placeholder="Логин" value={login} onChange={(e) => setLogin(e.target.value)} required />
           <AuthInput type="password" placeholder="Пароль" value={password} onChange={(e) => setPassword(e.target.value)} required />
           <AuthButton type="submit">Зарегистрироваться</AuthButton>
         </form>
-
         <AuthLink to="/signin">Уже есть аккаунт? Войти</AuthLink>
       </AuthForm>
     </AuthContainer>

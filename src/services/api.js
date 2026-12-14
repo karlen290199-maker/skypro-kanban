@@ -98,3 +98,14 @@ export async function fetchTaskById(id) {
     throw new Error(error.message || 'Ошибка загрузки задачи', { cause: error });
   }
 }
+
+export async function registerUser(login, password, name) {
+  const users = JSON.parse(localStorage.getItem('users') || '[]');
+  if (users.some((u) => u.login === login)) {
+    throw new Error('Пользователь с таким логином уже существует');
+  }
+  const newUser = { login, password, name };
+  users.push(newUser);
+  localStorage.setItem('users', JSON.stringify(users));
+  return newUser;
+}
