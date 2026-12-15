@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { loginUser } from '../services/api';
+import { useAuth } from '../context/AuthContext';
 import styled from 'styled-components';
 
 const AuthContainer = styled.div` display: flex; justify-content: center; align-items: center; min-height: 100vh; background-color: #EAEEF6; `;
@@ -11,34 +11,18 @@ const AuthButton = styled.button` width: 100%; height: 40px; background-color: #
 const ErrorText = styled.p` color: #FF0000; font-size: 14px; text-align: center; margin: 0; `;
 const AuthLink = styled(Link)` text-align: center; font-size: 14px; color: #565EEF; text-decoration: none; &:hover { text-decoration: underline; } `;
 
-function SignInPage({ setIsAuth }) {
+function SignInPage() {
   const [login, setLogin] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState(null);
+  const { login: loginFn } = useAuth();
   const navigate = useNavigate();
 
   const handleLogin = async (e) => {
     e.preventDefault();
     setError(null);
-
     try {
-      const data = await loginUser(login, password);
-      localStorage.setItem('token', data.token);
-
-      const users = JSON.parse(localStorage.getItem('users') || '[]');
-      const foundUser = users.find((u) => u.login === login);
-      
-      if (foundUser) {
-        localStorage.setItem('user', foundUser.login);
-        localStorage.setItem('userName', foundUser.name);
-        localStorage.setItem('userEmail', foundUser.login + '@mail.com');
-      } else {
-        localStorage.setItem('user', login);
-        localStorage.setItem('userName', login); 
-        localStorage.setItem('userEmail', login + '@mail.com');
-      }
-
-      setIsAuth(true);
+      await loginFn(login, password);
       navigate('/');
     } catch (err) {
       setError(err.message);
@@ -50,13 +34,11 @@ function SignInPage({ setIsAuth }) {
       <AuthForm>
         <AuthTitle>Вход</AuthTitle>
         {error && <ErrorText>{error}</ErrorText>}
-        
         <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           <AuthInput type="text" placeholder="Логин" value={login} onChange={(e) => setLogin(e.target.value)} required />
           <AuthInput type="password" placeholder="Пароль" value={password} onChange={(e) => setPassword(e.target.value)} required />
           <AuthButton type="submit">Войти</AuthButton>
         </form>
-
         <AuthLink to="/signup">Нет аккаунта? Зарегистрироваться</AuthLink>
       </AuthForm>
     </AuthContainer>

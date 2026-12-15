@@ -1,27 +1,9 @@
-import { useState, useEffect } from 'react';
 import Column from '../Column/Column';
-import { fetchTasks } from '../../services/api';
+import { useTasks } from '../../context/TaskContext';
 import { MainBlock, MainBlockInner, MainContent } from './Main.styled';
 
 function Main() {
-  const [isLoading, setIsLoading] = useState(true);
-  const [tasks, setTasks] = useState([]);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    const init = async () => {
-      try {
-        const data = await fetchTasks();
-        setTasks(data);
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-    init();
-  }, []);
-
+  const { tasks, isLoading, error } = useTasks();
   const statuses = ["Без статуса", "Нужно сделать", "В работе", "Тестирование", "Готово"];
 
   if (error) return <div style={{ padding: '50px', color: 'red' }}>{error}</div>;

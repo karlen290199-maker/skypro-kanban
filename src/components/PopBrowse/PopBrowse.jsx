@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { deleteTask, createTask, fetchTaskById } from '../../services/api';
+import { fetchTaskById } from '../../services/api';
+import { useTasks } from '../../context/TaskContext';
 import Calendar from '../Calendar/Calendar';
 
 function PopBrowse({ isEditMode = false }) {
   const navigate = useNavigate();
   const { id } = useParams();
+  const { editTask, removeTask } = useTasks();
 
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
@@ -34,9 +36,8 @@ function PopBrowse({ isEditMode = false }) {
   const handleDelete = async () => {
     if (window.confirm('Вы уверены, что хотите удалить задачу?')) {
       try {
-        await deleteTask(id);
+        await removeTask(id);
         navigate('/');
-        window.location.reload(); 
       } catch (error) {
         alert(error.message);
       }
@@ -46,20 +47,15 @@ function PopBrowse({ isEditMode = false }) {
   const handleSave = async (e) => {
     if (e) e.preventDefault();
     setError(null);
-    
     try {
-      await deleteTask(id);
-      
-      await createTask({
+      await editTask(id, {
         title: title || 'Новая задача',
         description: description.trim() || 'Подробное описание задачи',
         status: status,
         topic: 'Web Design',
         date: new Date().toISOString()
       });
-      
       navigate('/');
-      window.location.reload(); 
     } catch (error) {
       setError(error.message);
     }
@@ -76,59 +72,29 @@ function PopBrowse({ isEditMode = false }) {
       <div className="pop-browse__container" style={{ background: 'rgba(0, 0, 0, 0.4)' }}>
         <div className="pop-browse__block">
           <div className="pop-browse__content">
-            
             {error && <p style={{ color: 'red', marginBottom: '10px' }}>{error}</p>}
-
             <div className="pop-browse__top-block">
-              <input 
-                className="pop-browse__ttl" 
-                style={{ 
-                  border: isEditMode ? '1px solid #94A6BE' : 'none', 
-                  background: 'transparent', 
-                  fontSize: '20px', 
-                  fontWeight: '600',
-                  width: '100%',
-                  outline: 'none'
-                }}
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                readOnly={!isEditMode}
-              />
+              <input className="pop-browse__ttl" style={{ border: isEditMode ? '1px solid #94A6BE' : 'none', background: 'transparent', fontSize: '20px', fontWeight: '600', width: '100%', outline: 'none' }} value={title} onChange={(e) => setTitle(e.target.value)} readOnly={!isEditMode} />
             </div>
-            
             <div className="pop-browse__status status">
               <p className="status__p subttl">Статус</p>
               <div className="status__themes">
                 {['Без статуса', 'Нужно сделать', 'В работе', 'Тестирование', 'Готово'].map((s) => (
-                  <div 
-                    key={s}
-                    className={`status__theme ${status === s ? '_gray' : ''}`}
-                    onClick={() => isEditMode && setStatus(s)}
-                    style={{ cursor: isEditMode ? 'pointer' : 'default' }}
-                  >
+                  <div key={s} className={`status__theme ${status === s ? '_gray' : ''}`} onClick={() => isEditMode && setStatus(s)} style={{ cursor: isEditMode ? 'pointer' : 'default' }}>
                     <p className={status === s ? '_gray' : ''}>{s}</p>
                   </div>
                 ))}
               </div>
             </div>
-            
             <div className="pop-browse__wrap">
               <form className="pop-browse__form form-browse" id="formBrowseCard" action="#">
                 <div className="form-browse__block">
                   <label htmlFor="textArea01" className="subttl">Описание задачи</label>
-                  <textarea 
-                    className="form-browse__area" 
-                    id="textArea01" 
-                    value={description}
-                    onChange={(e) => setDescription(e.target.value)}
-                    readOnly={!isEditMode}
-                    placeholder="Введите описание задачи..."
-                  ></textarea>
+                  <textarea className="form-browse__area" id="textArea01" value={description} onChange={(e) => setDescription(e.target.value)} readOnly={!isEditMode} placeholder="Введите описание задачи..."></textarea>
                 </div>
               </form>
               <Calendar />
             </div>
-            
             <div className="theme-down__categories theme-down">
               <p className="categories__p subttl">Категория</p>
               <div className="categories__themes">
@@ -137,13 +103,9 @@ function PopBrowse({ isEditMode = false }) {
                 </div>
               </div>
             </div>
-            
             <div className="pop-browse__btn-browse ">
               <div className="btn-group">
-                <button 
-                  className="btn-browse__edit _btn-bor _hover03" 
-                  onClick={(e) => isEditMode ? handleSave(e) : handleEdit()}
-                >
+                <button className="btn-browse__edit _btn-bor _hover03" onClick={(e) => isEditMode ? handleSave(e) : handleEdit()}>
                   {isEditMode ? 'Сохранить' : 'Редактировать задачу'}
                 </button>
                 <button className="btn-browse__delete _btn-bor _hover03" onClick={handleDelete}>Удалить задачу</button>

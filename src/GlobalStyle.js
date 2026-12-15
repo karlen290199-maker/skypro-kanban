@@ -52,7 +52,6 @@ export const GlobalStyle = createGlobalStyle`
     width: 100vw;
     min-height: 100vh;
     overflow: hidden;
-    background-color: #F1F1F1;
   }
 
   .container {
@@ -117,9 +116,37 @@ export const GlobalStyle = createGlobalStyle`
   .pop-user-set__mail { color: #94A6BE; font-size: 14px; line-height: 21px; letter-spacing: -0.14px; margin-bottom: 10px; }
   .pop-user-set__theme { display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; }
   .pop-user-set__theme p { color: #000; font-size: 14px; line-height: 21px; letter-spacing: -0.14px; }
-  .pop-user-set__theme input[type=checkbox] { position: relative; width: 24px; height: 13px; border-radius: 100px; background: #EAEEF6; outline: none; -webkit-appearance: none; -moz-appearance: none; appearance: none; }
-  .pop-user-set__theme input[type=checkbox]::before { content: ""; position: absolute; top: 1px; left: 1px; width: 11px; height: 11px; border-radius: 50%; background-color: #94A6BE; transition: 0.5s; }
-  .pop-user-set__theme input:checked[type=checkbox]::before { left: 12px; }
+  
+  .pop-user-set__theme input[type="checkbox"] {
+    position: relative;
+    width: 24px;
+    height: 13px;
+    border-radius: 100px;
+    background: #EAEEF6;
+    outline: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    cursor: pointer;
+  }
+
+  .pop-user-set__theme input[type="checkbox"]::before {
+    content: "";
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background-color: #94A6BE;
+    transition: 0.5s;
+  }
+
+  .pop-user-set__theme input[type="checkbox"]:checked::before {
+    left: 12px;
+    background-color: #565EEF;
+  }
+
   .pop-user-set button { width: 72px; height: 30px; background: transparent; color: #565EEF; border-radius: 4px; border: 1px solid #565EEF; }
   .pop-user-set button a { color: #565EEF; }
 
@@ -196,9 +223,6 @@ export const GlobalStyle = createGlobalStyle`
   .status__theme { border-radius: 24px; border: 0.7px solid rgba(148, 166, 190, 0.4); color: #94A6BE; padding: 11px 14px 10px; margin-right: 7px; margin-bottom: 7px; }
   .status__theme p { font-size: 14px; line-height: 1; letter-spacing: -0.14px; }
 
-  @media screen and (max-width: 1200px) {
-    /* Медиа-запросы для Main убраны, так как стили перенесены в Main.styled.js */
-  }
   @media screen and (max-width: 660px) {
     .pop-new-card { top: 70px; }
     .pop-new-card__container { padding: 0; justify-content: flex-start; }
@@ -241,5 +265,31 @@ export const GlobalStyle = createGlobalStyle`
     .pop-exit__exit-yes { width: 100%; height: 40px; margin-right: 0; margin-bottom: 10px; }
     .pop-exit__exit-no { width: 100%; height: 40px; }
     .pop-exit__form-group { display: block; }
+  }
+
+  .wrapper.dark-theme {
+    background-color: #151419 !important;
+    color: #FFFFFF !important;
+  }
+
+  .wrapper.dark-theme .header {
+    background-color: #20202A !important;
+  }
+
+  .wrapper.dark-theme .cards__card {
+    background-color: #20202A !important;
+    color: #FFFFFF !important;
+  }
+
+  .wrapper.dark-theme .card__title {
+    color: #FFFFFF !important;
+  }
+
+  .wrapper.dark-theme .column__title p {
+    color: #FFFFFF !important;
+  }
+
+  .wrapper.dark-theme .header__block {
+    background-color: #20202A !important;
   }
 `;

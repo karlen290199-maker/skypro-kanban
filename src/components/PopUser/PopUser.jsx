@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { HeaderPopUserSet } from '../Header/Header.styled';
+import { useAuth } from '../../context/AuthContext';
 import styled from 'styled-components';
 
 const LogoutButton = styled.button`
@@ -21,16 +22,13 @@ const LogoutButton = styled.button`
 
 function PopUser({ isOpen }) {
   const navigate = useNavigate();
-  
-  const userName = localStorage.getItem('userName') || 'Пользователь';
-  const userEmail = localStorage.getItem('userEmail') || 'user@mail.com';
+  const { user, logout, isDarkTheme, toggleTheme } = useAuth();
+  const userName = user?.name || 'Пользователь';
+  const userEmail = user?.login ? `${user.login}@mail.com` : 'user@mail.com';
 
   const handleLogoutClick = () => {
-    localStorage.removeItem('user');
-    localStorage.removeItem('token');
-    localStorage.removeItem('userName');
-    localStorage.removeItem('userEmail');
-    navigate('/exit'); 
+    logout();
+    navigate('/signin');
   };
 
   return (
@@ -39,7 +37,13 @@ function PopUser({ isOpen }) {
       <p className="pop-user-set__mail">{userEmail}</p>
       <div className="pop-user-set__theme">
         <p>Темная тема</p>
-        <input type="checkbox" className="checkbox" name="checkbox" />
+        <input 
+          type="checkbox" 
+          className="checkbox" 
+          name="checkbox" 
+          checked={isDarkTheme}
+          onChange={toggleTheme}
+        />
       </div>
       <LogoutButton type="button" onClick={handleLogoutClick}>
         Выйти
