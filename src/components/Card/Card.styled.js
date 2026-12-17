@@ -10,7 +10,7 @@ export const CardsItem = styled.div`
 export const CardsCard = styled.div`
   width: 220px;
   height: 130px;
-  background-color: #FFFFFF;
+  background-color: ${({ theme }) => theme.card};
   border-radius: 10px;
   display: flex;
   flex-direction: column;
@@ -33,16 +33,16 @@ export const CardTheme = styled.div`
   height: 20px;
   padding: 5px 14px;
   border-radius: 18px;
-  background-color: ${({ $color }) => 
-    $color === 'orange' ? '#FFE4C2' : 
+  background-color: ${({ $color }) =>
+    $color === 'orange' ? '#FFE4C2' :
     $color === 'green' ? '#B4FDD1' : '#E9D4FF'};
 
   p {
     font-size: 10px;
     font-weight: 600;
     line-height: 10px;
-    color: ${({ $color }) => 
-      $color === 'orange' ? '#FF6D00' : 
+    color: ${({ $color }) =>
+      $color === 'orange' ? '#FF6D00' :
       $color === 'green' ? '#06B16E' : '#9A48F1'};
   }
 `;
@@ -75,7 +75,7 @@ export const CardTitle = styled.h3`
   font-size: 14px;
   font-weight: 500;
   line-height: 18px;
-  color: #000000;
+  color: ${({ theme }) => theme.cardText};
   margin-bottom: 10px;
 `;
 

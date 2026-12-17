@@ -11,6 +11,7 @@ export function TaskProvider({ children }) {
 
   const loadTasks = async () => {
     setIsLoading(true);
+    setError(null);
     try {
       const data = await fetchTasks();
       setTasks(data);
@@ -29,18 +30,30 @@ export function TaskProvider({ children }) {
   }, []);
 
   const addTask = async (taskData) => {
-    const updatedTasks = await createTask(taskData);
-    setTasks(updatedTasks);
+    try {
+      const updatedTasks = await createTask(taskData);
+      setTasks(updatedTasks);
+    } catch (err) {
+      throw new Error(err.message, { cause: err });
+    }
   };
 
   const editTask = async (id, taskData) => {
-    const updatedTasks = await updateTask(id, taskData);
-    setTasks(updatedTasks);
+    try {
+      const updatedTasks = await updateTask(id, taskData);
+      setTasks(updatedTasks);
+    } catch (err) {
+      throw new Error(err.message, { cause: err });
+    }
   };
 
   const removeTask = async (id) => {
-    const updatedTasks = await deleteTask(id);
-    setTasks(updatedTasks);
+    try {
+      const updatedTasks = await deleteTask(id);
+      setTasks(updatedTasks);
+    } catch (err) {
+      throw new Error(err.message, { cause: err });
+    }
   };
 
   return (

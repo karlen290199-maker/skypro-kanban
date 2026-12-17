@@ -1,5 +1,11 @@
 const BASE_URL = 'https://wedev-api.sky.pro/api';
 
+const handleNetworkError = (error) => {
+  if (error.message === 'Failed to fetch' || error.name === 'TypeError') {
+    throw new Error('Сервер недоступен. Попробуйте позже.', { cause: error });
+  }
+};
+
 export async function fetchTasks() {
   try {
     const token = localStorage.getItem('token');
@@ -10,6 +16,7 @@ export async function fetchTasks() {
     if (!response.ok) throw new Error(data.error || 'Ошибка загрузки');
     return data.tasks;
   } catch (error) {
+    handleNetworkError(error);
     throw new Error(error.message || 'Ошибка загрузки задач', { cause: error });
   }
 }
@@ -19,16 +26,17 @@ export async function createTask(taskData) {
     const token = localStorage.getItem('token');
     const response = await fetch(`${BASE_URL}/kanban`, {
       method: 'POST',
-      headers: { 
+      headers: {
         Authorization: `Bearer ${token}`,
-        'Content-Type': 'text/plain'
+        'Content-Type': 'text/plain',
       },
-      body: JSON.stringify(taskData)
+      body: JSON.stringify(taskData),
     });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || 'Ошибка создания');
     return data.tasks;
   } catch (error) {
+    handleNetworkError(error);
     throw new Error(error.message || 'Ошибка создания задачи', { cause: error });
   }
 }
@@ -38,16 +46,17 @@ export async function updateTask(id, taskData) {
     const token = localStorage.getItem('token');
     const response = await fetch(`${BASE_URL}/kanban/${id}`, {
       method: 'PUT',
-      headers: { 
+      headers: {
         Authorization: `Bearer ${token}`,
-        'Content-Type': 'text/plain'
+        'Content-Type': 'text/plain',
       },
-      body: JSON.stringify(taskData)
+      body: JSON.stringify(taskData),
     });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || 'Ошибка изменения');
     return data.tasks;
   } catch (error) {
+    handleNetworkError(error);
     throw new Error(error.message || 'Ошибка изменения задачи', { cause: error });
   }
 }
@@ -57,15 +66,16 @@ export async function deleteTask(id) {
     const token = localStorage.getItem('token');
     const response = await fetch(`${BASE_URL}/kanban/${id}`, {
       method: 'DELETE',
-      headers: { 
+      headers: {
         Authorization: `Bearer ${token}`,
-        'Content-Type': 'text/plain'
+        'Content-Type': 'text/plain',
       },
     });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || 'Ошибка удаления');
     return data.tasks;
   } catch (error) {
+    handleNetworkError(error);
     throw new Error(error.message || 'Ошибка удаления задачи', { cause: error });
   }
 }
@@ -75,12 +85,13 @@ export async function loginUser(login, password) {
     const response = await fetch(`${BASE_URL}/user/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify({ login, password })
+      body: JSON.stringify({ login, password }),
     });
     const data = await response.json();
-    if (!response.ok) throw new Error(data.error || 'Неверный логин или пароль', { cause: data });
-    return data.user; 
+    if (!response.ok) throw new Error(data.error || 'Неверный логин или пароль');
+    return data.user;
   } catch (error) {
+    handleNetworkError(error);
     throw new Error(error.message || 'Ошибка входа', { cause: error });
   }
 }
@@ -95,6 +106,7 @@ export async function fetchTaskById(id) {
     if (!response.ok) throw new Error(data.error || 'Ошибка загрузки задачи');
     return data.task;
   } catch (error) {
+    handleNetworkError(error);
     throw new Error(error.message || 'Ошибка загрузки задачи', { cause: error });
   }
 }
