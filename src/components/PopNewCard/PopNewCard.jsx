@@ -2,12 +2,15 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Calendar from '../Calendar/Calendar';
 import { useTasks } from '../../context/TaskContext';
+import { toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 function PopNewCard() {
   const navigate = useNavigate();
   const { addTask } = useTasks();
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
+  const [topic, setTopic] = useState('Web Design');
   const [error, setError] = useState(null);
 
   const handleClose = () => navigate('/');
@@ -15,17 +18,25 @@ function PopNewCard() {
   const handleCreate = async (e) => {
     e.preventDefault();
     setError(null);
+
+    if (!title.trim() || !description.trim()) {
+      setError('Заполните все поля');
+      return;
+    }
+
     try {
       await addTask({
-        title: title || 'Новая задача',
-        description: description.trim() || 'Подробное описание задачи',
-        topic: 'Web Design',
+        title: title.trim(),
+        description: description.trim(),
+        topic: topic, 
         status: 'Без статуса',
-        date: new Date().toISOString()
+        date: new Date().toISOString(),
       });
+      toast.success('Задача создана');
       navigate('/');
     } catch (err) {
       setError(err.message);
+      toast.error(err.message);
     }
   };
 
@@ -47,10 +58,38 @@ function PopNewCard() {
                   <label htmlFor="textArea" className="subttl">Описание задачи</label>
                   <textarea className="form-new__area" id="textArea" placeholder="Введите описание задачи..." value={description} onChange={(e) => setDescription(e.target.value)}></textarea>
                 </div>
-                <button type="submit" className="form-new__create _hover01" id="btnCreate">Создать задачу</button>
               </form>
               <Calendar />
             </div>
+
+            <div className="pop-new-card__categories categories">
+              <p className="categories__p subttl">Категория</p>
+              <div className="categories__themes">
+                {['Web Design', 'Research', 'Copywriting'].map((t) => {
+                  let colorClass = '_orange';
+                  if (t === 'Research') colorClass = '_green';
+                  if (t === 'Copywriting') colorClass = '_purple';
+
+                  return (
+                    <div
+                      key={t}
+                      className={`categories__theme ${colorClass} ${topic === t ? '_active-category' : ''}`}
+                      onClick={() => setTopic(t)}
+                      style={{
+                        cursor: 'pointer',
+                        opacity: topic === t ? 1 : 0.4,
+                      }}
+                    >
+                      <p className={colorClass}>{t}</p>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <button type="submit" form="formNewCard" className="form-new__create _hover01" id="btnCreate">
+              Создать задачу
+            </button>
           </div>
         </div>
       </div>

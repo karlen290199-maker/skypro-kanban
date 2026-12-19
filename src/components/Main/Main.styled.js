@@ -2,7 +2,7 @@ import styled from 'styled-components';
 
 export const MainBlock = styled.main`
   width: 100%;
-  background-color: #EAEEF6;
+  background-color: ${({ theme }) => theme.main};
 `;
 
 export const MainBlockInner = styled.div`
