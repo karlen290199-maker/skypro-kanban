@@ -81,8 +81,9 @@ export const HeaderPopUserSet = styled.div`
   position: absolute;
   top: 61px;
   right: 0;
-  width: 213px;
-  height: 205px;
+  width: max-content;
+  min-width: 213px;
+  max-width: 300px;
   border-radius: 10px;
   border: 0.7px solid rgba(148, 166, 190, 0.4);
   background: ${({ theme }) => theme.card};

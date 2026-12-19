@@ -9,21 +9,33 @@ import 'react-toastify/dist/ReactToastify.css';
 function PopBrowse({ isEditMode = false }) {
   const navigate = useNavigate();
   const { id } = useParams();
-  const { editTask, removeTask } = useTasks();
+  const { tasks, editTask, removeTask } = useTasks();
 
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [status, setStatus] = useState('Без статуса');
+  const [topic, setTopic] = useState('Web Design'); 
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const loadTask = async () => {
+      const taskFromContext = tasks.find((t) => t._id === id);
+      if (taskFromContext) {
+        setTitle(taskFromContext.title);
+        setDescription(taskFromContext.description || '');
+        setStatus(taskFromContext.status);
+        setTopic(taskFromContext.topic || 'Web Design'); 
+        setIsLoading(false);
+        return;
+      }
+
       try {
         const task = await fetchTaskById(id);
         setTitle(task.title);
         setDescription(task.description || '');
         setStatus(task.status);
+        setTopic(task.topic || 'Web Design'); 
       } catch (err) {
         setError(err.message);
       } finally {
@@ -31,7 +43,7 @@ function PopBrowse({ isEditMode = false }) {
       }
     };
     if (id) loadTask();
-  }, [id]);
+  }, [id, tasks]);
 
   const handleClose = () => navigate('/');
 
@@ -62,7 +74,7 @@ function PopBrowse({ isEditMode = false }) {
         title: title.trim(),
         description: description.trim(),
         status: status,
-        topic: 'Web Design',
+        topic: topic, 
         date: new Date().toISOString(),
       });
       toast.success('Задача обновлена');
@@ -132,14 +144,32 @@ function PopBrowse({ isEditMode = false }) {
               </form>
               <Calendar />
             </div>
+
             <div className="theme-down__categories theme-down">
               <p className="categories__p subttl">Категория</p>
               <div className="categories__themes">
-                <div className="categories__theme _orange _active-category">
-                  <p className="_orange">Web Design</p>
-                </div>
+                {['Web Design', 'Research', 'Copywriting'].map((t) => {
+                  let colorClass = '_orange';
+                  if (t === 'Research') colorClass = '_green';
+                  if (t === 'Copywriting') colorClass = '_purple';
+
+                  return (
+                    <div
+                      key={t}
+                      className={`categories__theme ${colorClass} ${topic === t ? '_active-category' : ''}`}
+                      onClick={() => isEditMode && setTopic(t)}
+                      style={{
+                        cursor: isEditMode ? 'pointer' : 'default',
+                        opacity: topic === t ? 1 : 0.4,
+                      }}
+                    >
+                      <p className={colorClass}>{t}</p>
+                    </div>
+                  );
+                })}
               </div>
             </div>
+
             <div className="pop-browse__btn-browse ">
               <div className="btn-group">
                 <button

@@ -13,9 +13,18 @@ import {
 function Card({ id, topic, title, date }) {
   const displayTopic = topic || 'Web Design';
 
-  let color = "orange";
-  if (displayTopic === "Research") color = "green";
-  if (displayTopic === "Copywriting") color = "purple";
+  let color = 'orange';
+  if (displayTopic === 'Research') color = 'green';
+  if (displayTopic === 'Copywriting') color = 'purple';
+
+  const formatDate = (isoDate) => {
+    if (!isoDate) return '';
+    const d = new Date(isoDate);
+    const day = String(d.getDate()).padStart(2, '0');
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const year = d.getFullYear();
+    return `${day}.${month}.${year}`;
+  };
 
   return (
     <CardsItem>
@@ -24,7 +33,6 @@ function Card({ id, topic, title, date }) {
           <CardTheme $color={color}>
             <p>{displayTopic}</p>
           </CardTheme>
-          
           <Link to={`/browse-task/${id}`}>
             <CardBtn>
               <div></div>
@@ -33,7 +41,6 @@ function Card({ id, topic, title, date }) {
             </CardBtn>
           </Link>
         </CardGroup>
-        
         <CardContent>
           <Link to={`/browse-task/${id}`} style={{ textDecoration: 'none' }}>
             <CardTitle>{title}</CardTitle>
@@ -50,7 +57,7 @@ function Card({ id, topic, title, date }) {
                 </clipPath>
               </defs>
             </svg>
-            <p>{date}</p>
+            <p>{formatDate(date)}</p>
           </CardDate>
         </CardContent>
       </CardsCard>

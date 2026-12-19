@@ -10,6 +10,7 @@ function PopNewCard() {
   const { addTask } = useTasks();
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
+  const [topic, setTopic] = useState('Web Design');
   const [error, setError] = useState(null);
 
   const handleClose = () => navigate('/');
@@ -27,7 +28,7 @@ function PopNewCard() {
       await addTask({
         title: title.trim(),
         description: description.trim(),
-        topic: 'Web Design',
+        topic: topic, 
         status: 'Без статуса',
         date: new Date().toISOString(),
       });
@@ -57,10 +58,38 @@ function PopNewCard() {
                   <label htmlFor="textArea" className="subttl">Описание задачи</label>
                   <textarea className="form-new__area" id="textArea" placeholder="Введите описание задачи..." value={description} onChange={(e) => setDescription(e.target.value)}></textarea>
                 </div>
-                <button type="submit" className="form-new__create _hover01" id="btnCreate">Создать задачу</button>
               </form>
               <Calendar />
             </div>
+
+            <div className="pop-new-card__categories categories">
+              <p className="categories__p subttl">Категория</p>
+              <div className="categories__themes">
+                {['Web Design', 'Research', 'Copywriting'].map((t) => {
+                  let colorClass = '_orange';
+                  if (t === 'Research') colorClass = '_green';
+                  if (t === 'Copywriting') colorClass = '_purple';
+
+                  return (
+                    <div
+                      key={t}
+                      className={`categories__theme ${colorClass} ${topic === t ? '_active-category' : ''}`}
+                      onClick={() => setTopic(t)}
+                      style={{
+                        cursor: 'pointer',
+                        opacity: topic === t ? 1 : 0.4,
+                      }}
+                    >
+                      <p className={colorClass}>{t}</p>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <button type="submit" form="formNewCard" className="form-new__create _hover01" id="btnCreate">
+              Создать задачу
+            </button>
           </div>
         </div>
       </div>
