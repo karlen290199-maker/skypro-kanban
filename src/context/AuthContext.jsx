@@ -19,20 +19,18 @@ export function AuthProvider({ children }) {
     return localStorage.getItem('theme') === 'dark';
   });
 
-useEffect(() => {
-  console.log('ТЕМА ИЗМЕНИЛАСЬ:', isDarkTheme);
-  if (isDarkTheme) {
-    document.body.classList.add('dark-theme');
-    document.body.style.backgroundColor = '#151419';
-  } else {
-    document.body.classList.remove('dark-theme');
-    document.body.style.backgroundColor = '#F1F1F1';
-  }
-}, [isDarkTheme]);
-  const toggleTheme = () => {
-  console.log('TOGGLE THEME');
-  setIsDarkTheme((prev) => !prev);
-};
+  useEffect(() => {
+    localStorage.setItem('theme', isDarkTheme ? 'dark' : 'light');
+    if (isDarkTheme) {
+      document.body.style.backgroundColor = '#151419';
+      document.body.style.color = '#FFFFFF';
+    } else {
+      document.body.style.backgroundColor = '#F1F1F1';
+      document.body.style.color = '#000000';
+    }
+  }, [isDarkTheme]);
+
+  const toggleTheme = () => setIsDarkTheme((prev) => !prev);
 
   const login = async (login, password) => {
     const data = await loginUser(login, password);

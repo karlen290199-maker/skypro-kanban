@@ -1,16 +1,49 @@
-# React + Vite
+# Skypro Kanban
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Приложение для управления задачами в формате канбан-доски, разработанное на React с использованием Vite.
 
-Currently, two official plugins are available:
+## Функциональность
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Основные функции
+- **Авторизация и регистрация** — вход и регистрация пользователя с сохранением данных в `localStorage`.
+- **Управление задачами (CRUD)**:
+  - Создание новой задачи.
+  - Редактирование задачи (название, описание, статус).
+  - Удаление задачи.
+  - Просмотр задачи.
+- **Канбан-доска** — задачи распределены по колонкам в зависимости от статуса:
+  - Без статуса
+  - Нужно сделать
+  - В работе
+  - Тестирование
+  - Готово
+- **Тёмная тема** — переключение между светлой и тёмной темой через `ThemeProvider` (styled-components).
+- **Защищённые маршруты** — доступ к доске и задачам только для авторизованных пользователей.
 
-## React Compiler
+### Дополнительные функции
+- **Уведомления (React-Toastify)** — отображение успешных действий и ошибок сервера.
+- **Валидация полей** — запрет отправки пустых полей и полей, состоящих из пробелов.
+- **Обработка ошибок сервера** — информирование пользователя о недоступности сервера и других ошибках API.
+- **Анимация загрузки** — спиннер при загрузке списка задач.
+- **Пустое состояние** — сообщение «Новых задач нет», если задач пока что нет.
+- **Стилизованная страница 404** — с ссылкой на главную страницу.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Стек технологий
+- React
+- Vite
+- React Router DOM
+- Styled Components
+- React-Toastify
+- Axios / Fetch API
 
-## Expanding the ESLint configuration
+## Установка и запуск
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+# Установка зависимостей
+npm install
+
+# Запуск в режиме разработки
+npm run dev
+
+# Сборка для продакшена
+npm run build
