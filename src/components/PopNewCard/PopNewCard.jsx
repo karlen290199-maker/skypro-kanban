@@ -11,6 +11,7 @@ function PopNewCard() {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [topic, setTopic] = useState('Web Design');
+  const [selectedDate, setSelectedDate] = useState(null); 
   const [error, setError] = useState(null);
 
   const handleClose = () => navigate('/');
@@ -28,9 +29,9 @@ function PopNewCard() {
       await addTask({
         title: title.trim(),
         description: description.trim(),
-        topic: topic, 
+        topic: topic,
         status: 'Без статуса',
-        date: new Date().toISOString(),
+        date: selectedDate || new Date().toISOString(), 
       });
       toast.success('Задача создана');
       navigate('/');
@@ -59,7 +60,7 @@ function PopNewCard() {
                   <textarea className="form-new__area" id="textArea" placeholder="Введите описание задачи..." value={description} onChange={(e) => setDescription(e.target.value)}></textarea>
                 </div>
               </form>
-              <Calendar />
+              <Calendar onSelectDate={setSelectedDate} /> {/* <-- передаём функцию */}
             </div>
 
             <div className="pop-new-card__categories categories">

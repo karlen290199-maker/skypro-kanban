@@ -14,7 +14,8 @@ function PopBrowse({ isEditMode = false }) {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [status, setStatus] = useState('Без статуса');
-  const [topic, setTopic] = useState('Web Design'); 
+  const [topic, setTopic] = useState('Web Design');
+  const [date, setDate] = useState(new Date().toISOString()); 
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -25,7 +26,8 @@ function PopBrowse({ isEditMode = false }) {
         setTitle(taskFromContext.title);
         setDescription(taskFromContext.description || '');
         setStatus(taskFromContext.status);
-        setTopic(taskFromContext.topic || 'Web Design'); 
+        setTopic(taskFromContext.topic || 'Web Design');
+        setDate(taskFromContext.date || new Date().toISOString());
         setIsLoading(false);
         return;
       }
@@ -35,7 +37,8 @@ function PopBrowse({ isEditMode = false }) {
         setTitle(task.title);
         setDescription(task.description || '');
         setStatus(task.status);
-        setTopic(task.topic || 'Web Design'); 
+        setTopic(task.topic || 'Web Design');
+        setDate(task.date || new Date().toISOString());
       } catch (err) {
         setError(err.message);
       } finally {
@@ -74,8 +77,8 @@ function PopBrowse({ isEditMode = false }) {
         title: title.trim(),
         description: description.trim(),
         status: status,
-        topic: topic, 
-        date: new Date().toISOString(),
+        topic: topic,
+        date: date, 
       });
       toast.success('Задача обновлена');
       navigate('/');
@@ -142,9 +145,8 @@ function PopBrowse({ isEditMode = false }) {
                   ></textarea>
                 </div>
               </form>
-              <Calendar />
+              <Calendar onSelectDate={setDate} />
             </div>
-
             <div className="theme-down__categories theme-down">
               <p className="categories__p subttl">Категория</p>
               <div className="categories__themes">
@@ -169,7 +171,6 @@ function PopBrowse({ isEditMode = false }) {
                 })}
               </div>
             </div>
-
             <div className="pop-browse__btn-browse ">
               <div className="btn-group">
                 <button

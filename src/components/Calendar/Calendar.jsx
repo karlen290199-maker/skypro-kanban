@@ -6,7 +6,7 @@ const CalendarWrapper = styled.div`
   margin-bottom: 20px;
 `;
 
-const Calendar = () => {
+const Calendar = ({ onSelectDate }) => {
   const [currentDate, setCurrentDate] = useState(new Date());
   const [selectedDate, setSelectedDate] = useState(null);
 
@@ -19,29 +19,23 @@ const Calendar = () => {
   ];
 
   const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const firstDayOfWeek = new Date(year, month, 1).getDay(); // 0 = вс
-  const startOffset = (firstDayOfWeek + 6) % 7; 
+  const firstDayOfWeek = new Date(year, month, 1).getDay();
+  const startOffset = (firstDayOfWeek + 6) % 7;
 
   const days = [];
-  for (let i = 0; i < startOffset; i++) {
-    days.push(null);
-  }
-  for (let d = 1; d <= daysInMonth; d++) {
-    days.push(d);
-  }
+  for (let i = 0; i < startOffset; i++) days.push(null);
+  for (let d = 1; d <= daysInMonth; d++) days.push(d);
 
-  const prevMonth = () => {
-    setCurrentDate(new Date(year, month - 1, 1));
-  };
-
-  const nextMonth = () => {
-    setCurrentDate(new Date(year, month + 1, 1));
-  };
+  const prevMonth = () => setCurrentDate(new Date(year, month - 1, 1));
+  const nextMonth = () => setCurrentDate(new Date(year, month + 1, 1));
 
   const handleDayClick = (day) => {
     if (!day) return;
     const date = new Date(year, month, day);
     setSelectedDate(date);
+    if (onSelectDate) {
+      onSelectDate(date.toISOString());
+    }
   };
 
   const isSelected = (day) => {
